@@ -96,3 +96,24 @@ test('does not fall back when the caller passes a layout', async () => {
   assert.equal(renderedLayout, false)
   assert.equal(warnings.length, 0)
 })
+
+test('uses sails.config.mail.layout when the caller passes no layout', async () => {
+  addLayout('layout-email.ejs')
+  sails.config.mail.layout = 'newsletter'
+  await send()
+  assert.equal(renderedLayout, '../layouts/newsletter')
+  await send({ layout: 'receipt' })
+  assert.equal(renderedLayout, '../layouts/receipt')
+  await send({ layout: false })
+  assert.equal(renderedLayout, false)
+  assert.equal(warnings.length, 0)
+})
+
+test('sails.config.mail.layout can disable layouts', async () => {
+  addLayout('mail.ejs')
+  sails.config.mail.layout = false
+  await send()
+  assert.equal(renderedLayout, false)
+  await send({ layout: 'mail' })
+  assert.equal(renderedLayout, '../layouts/mail')
+})

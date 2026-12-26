@@ -33,6 +33,16 @@ still use names like `email-verify-account` continue to work too.
 Emails are wrapped in `views/layouts/mail.ejs` by default. Pass `layout` to use
 another file from `views/layouts/`, or `layout: false` to send without one.
 
+To change the default for every email, set `layout` in `config/mail.js`. It takes
+the same values, and a `layout` passed to `send` still wins:
+
+```js
+module.exports.mail = {
+  layout: 'newsletter' // views/layouts/newsletter.ejs
+  // ...
+}
+```
+
 Before v0.2.2 the default was `views/layouts/layout-email.ejs`. Apps that only
 have that file keep working, but this is deprecated, so rename it to `mail.ejs`
 when you can.
