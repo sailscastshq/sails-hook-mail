@@ -28,6 +28,15 @@ Template names are relative to `views/emails/`, so `template: 'verify-account'`
 maps to `views/emails/verify-account.ejs`. Existing templates and callers that
 still use names like `email-verify-account` continue to work too.
 
+### Layouts
+
+Emails are wrapped in `views/layouts/mail.ejs` by default. Pass `layout` to use
+another file from `views/layouts/`, or `layout: false` to send without one.
+
+Before v0.2.2 the default was `views/layouts/layout-email.ejs`. Apps that only
+have that file keep working, but this is deprecated, so rename it to `mail.ejs`
+when you can.
+
 ## Mailers
 
 Mail supports a couple of mailers including:
